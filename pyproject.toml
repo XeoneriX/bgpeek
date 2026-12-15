@@ -87,6 +87,9 @@ dev = [
     # Security
     "pip-audit>=2.7.3",
     "bandit>=1.9.4",
+    # Transitive dependency of pip-audit and pre-commit. 4.3.0 fixes the
+    # 30 CVEs reported against the previously locked version (4.2.12).
+    "filelock>=4.3.0",
     # pip is pulled in by pip-audit and is not installed into the runtime venv (the runtime
     # image also strips the base image's system pip, see Dockerfile). 26.2 clears every
     # open pip advisory: CVE-2026-13346 (arbitrary write via doubly-encoded index URLs),
